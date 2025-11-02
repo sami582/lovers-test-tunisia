@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Tunisia Lovers Club API</title>
+</head>
+<body>
+    <h1>🧠 Testing Tunisia Lovers Club Backend</h1>
+    
+    <div style="margin: 20px; padding: 20px; border: 1px solid #ccc;">
+        <h2>Test Login</h2>
+        <button onclick="testLogin()">Test Login (demo@tunisialovers.com / demo123)</button>
+        <div id="login-result"></div>
+    </div>
+
+    <div style="margin: 20px; padding: 20px; border: 1px solid #ccc;">
+        <h2>Test Signup</h2>
+        <button onclick="testSignup()">Test Signup (new user)</button>
+        <div id="signup-result"></div>
+    </div>
+
+    <div style="margin: 20px; padding: 20px; border: 1px solid #ccc;">
+        <h2>Test Health Check</h2>
+        <button onclick="testHealth()">Test Health Check</button>
+        <div id="health-result"></div>
+    </div>
+
+    <script>
+        async function testLogin() {
+            try {
+                const response = await fetch('http://localhost:5000/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'demo@tunisialovers.com',
+                        password: 'demo123'
+                    })
+                });
+                
+                const result = await response.json();
+                document.getElementById('login-result').innerHTML = 
+                    `<pre style="background: #f0f0f0; padding: 10px;">${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('login-result').innerHTML = 
+                    `<div style="color: red;">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testSignup() {
+            try {
+                const response = await fetch('http://localhost:5000/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test User',
+                        email: 'test@example.com',
+                        password: 'test123'
+                    })
+                });
+                
+                const result = await response.json();
+                document.getElementById('signup-result').innerHTML = 
+                    `<pre style="background: #f0f0f0; padding: 10px;">${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('signup-result').innerHTML = 
+                    `<div style="color: red;">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testHealth() {
+            try {
+                const response = await fetch('http://localhost:5000/health');
+                const result = await response.json();
+                document.getElementById('health-result').innerHTML = 
+                    `<pre style="background: #f0f0f0; padding: 10px;">${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('health-result').innerHTML = 
+                    `<div style="color: red;">Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
